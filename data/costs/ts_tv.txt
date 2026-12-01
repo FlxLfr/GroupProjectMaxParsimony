@@ -1,0 +1,6 @@
+# transitions (A<->G, C<->T) cost 1, transversions cost 2
+   A  C  G  T
+A  0  2  1  2
+C  2  0  2  1
+G  1  2  0  2
+T  2  1  2  0

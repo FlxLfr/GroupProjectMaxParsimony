@@ -1,0 +1,143 @@
+ABGABE-CHECKLISTE  -  Gruppenprojekt BIOINF4103 (WS 2026/27)
+Thema 2: Maximum Parsimony Tree Search   |   Tutorin: Banu Cetinkaya
+Quelle: Group-Project-Organization.pdf (Abschn. 2-6) + Group-Project-Topics.pdf (Topic 2)
+======================================================================
+
+FRISTEN AUF EINEN BLICK
+----------------------------------------------------------------------
+[ ] Woche 1 (ab 17.11.)   Rollen festlegen und der Tutorin mitteilen;
+                          Programmiersprache waehlen (Begruendung kommt in den Report)
+[ ] ab Woche 30.11.       woechentliches Zoom-Treffen mit Tutorin (immer etwas
+                          Lauffaehiges mitbringen); mind. 1 Teamtreffen pro Woche
+[ ] Mi 27.01.2027, 8:00   Folien auf Ilias hochladen
+[ ] Mi 27.01.2027         Praesentation (20 min + ca. 10 min Fragen),
+                          ALLE Mitglieder in Person anwesend (Pflicht zum Bestehen!)
+[ ] So 07.02.2027         Report (~5 Seiten) abgeben
+[ ] So 07.02.2027         Peer-Rating (jede/r einzeln, vertraulich)
+Wo genau was hochgeladen wird, sagt die Tutorin -> nachfragen!
+
+
+DIE OFFIZIELLE HAND-IN (Organization.pdf, Abschn. 4, Punkt 5)
+----------------------------------------------------------------------
+"The hand-in: the repository (code, tests, scripts, data or instructions
+to obtain it, the meeting log), the slides and the report."
+
+Also drei Dinge:
+  A) das Git-Repository   B) die Folien   C) der Report
+(+ separat: Peer-Rating, + Anwesenheit bei der Praesentation)
+
+
+A) GIT-REPOSITORY  -  muss enthalten:
+----------------------------------------------------------------------
+[ ] Code: lauffaehiges Kommandozeilen-Tool
+      - liest Alignment (aligned FASTA oder PHYLIP) + Kostenmatrix
+      - sucht Baum mit minimalem Parsimony-Score
+      - schreibt besten Baum im Newick-Format + seinen Score
+      - "fully functional" = ALLE Teile 1-8 funktionieren, inkl. Extension:
+        [ ] 1 Alignment-Parsing, Site-Pattern-Kompression, unbewurzelter
+              Binaerbaum, Newick lesen/schreiben (Test: 5-Taxa-Baum)
+        [ ] 2 Sankoff (DP, gewichtete Summe ueber Patterns) + Fitch als
+              Check (Test: 4 Taxa, 3 Sites, von Hand)
+        [ ] 3 Startbaum: Stepwise Addition in zufaelliger Reihenfolge;
+              Neighbor-Joining als Alternative
+        [ ] 4 NNI-Moves: anwenden, rueckgaengig machen, alle Nachbarn
+              aufzaehlen (Test: ganze NNI-Nachbarschaft eines 5-Taxa-Baums)
+        [ ] 5 Views (Sankoff-Vektoren pro Kante und Richtung), NNI-Score
+              aus 4 Views, lazy Invalidierung; Speed-up vs. Teil 2 messen
+        [ ] 6 Drei Suchmodi mit gemeinsamer Schnittstelle (Startbaum,
+              Stoppregel, Seed): Hill Climbing (first/best),
+              Simulated Annealing, Great Deluge; Random Restarts
+        [ ] 7 CLI, Newick-Ausgabe, Tests gegen Exhaustive Search (<= 8 Taxa)
+        [ ] 8 Eigene Extension (z.B. SPR, bit-paralleles Fitch,
+              Multi-Threading, Strict Consensus, Parsimony-Bootstrap)
+              -> beschreiben, implementieren UND in der Studie evaluieren
+[ ] Build-Anleitung
+[ ] README
+[ ] Test-Suite (die kleinen Handtests jedes Teils aufheben!)
+[ ] Git-History: von Tag 1 an, Teil fuer Teil committen
+      (KEIN Riesen-Commit am Ende - die History wird bewertet)
+[ ] Skripte: Benchmark-, Experiment- und Plot-Skripte. JEDE Zahl im
+      Report/auf den Folien muss von einem Skript im Repo erzeugt werden,
+      das die Betreuer selbst laufen lassen koennen
+[ ] Daten ODER Anleitung, wie man sie bekommt
+      (simulierte Alignments via Seq-Gen/INDELible/eigener Simulator,
+       20-200 Taxa, 500-5000 Sites; reale aus TreeBASE / mtDNA-Genomen)
+[ ] MEETING-LOG (siehe unten)
+
+
+MEETING-LOG  -  was rein muss
+----------------------------------------------------------------------
+Umfang: EINE Seite ("one-page log"), liegt im Repository.
+Pro Treffen (Team-Treffen und Tutor-Treffen):
+  [ ] Datum
+  [ ] Wer war da
+  [ ] Was wurde entschieden
+  [ ] Wer macht was bis zum naechsten Treffen
+Zustaendig laut Rollenverteilung: Rolle 5 (Study, Report, Presentation).
+Wird fuer das Kriterium "Teamwork" mitbewertet.
+Tipp: pro Treffen 3-5 Zeilen reichen, z.B. als docs/meeting-log.md.
+
+
+B) FOLIEN / PRAESENTATION  (Upload Ilias, Mi 27.01.2027 bis 8:00)
+----------------------------------------------------------------------
+20 Minuten, fuenf Teile:
+[ ] 1 Die Aufgabe: was das Tool macht, was der Konkurrent macht,
+      Frage der Studie (2-3 min)
+[ ] 2 Schrittweise Entwicklung: Teile in Baureihenfolge, was jeder
+      implementiert, wie getestet, was schiefging/geaendert wurde;
+      Architektur, etwas Code, ggf. Commit-History (ca. 6 min)
+[ ] 3 Experimentelle Studie: Datensaetze, Metriken, Setup, Ergebnisse
+      als Abbildungen/Tabellen, eigenes Tool vs. Konkurrent (ca. 6 min)
+[ ] 4 Ergebnis und Diskussion: wo nah dran, wo verloren, warum,
+      was als Naechstes (ca. 4 min)
+[ ] 5 Wer hat was gemacht: letzte Folie listet jedes Mitglied und
+      seine Teile an Code, Studie, Report, Praesentation (1 min)
+Fragen: jede/r kann zu JEDEM Teil gefragt werden, nicht nur zum eigenen.
+
+
+C) REPORT  (ca. 5 Seiten, Ilias-Vorlage, So 07.02.2027)
+----------------------------------------------------------------------
+[ ] Aufgabe
+[ ] Design des Tools (inkl. Begruendung der Programmiersprache;
+      begruenden, falls Teile ersetzt/umgestellt/ergaenzt wurden)
+[ ] Experimentelle Studie mit Abbildungen und Tabellen
+[ ] Diskussion
+[ ] Abschnitt zur KI-Nutzung: welche Assistenten, wofuer, was musste
+      korrigiert werden (als Methodenabschnitt)
+[ ] Contribution Statement (wer hat was gemacht, wie auf der letzten Folie)
+
+
+INHALT DER STUDIE (Topic 2) - muss in Report + Folien + Skripten stecken
+----------------------------------------------------------------------
+Konkurrenten: MPBoot und TNT; IQ-TREE-Parsimony-Startbaum als Baseline.
+Gleiche Bedingungen, gleiche Maschine.
+[ ] Simulierte Daten (wahrer Baum bekannt) + reale Daten (Referenz =
+      bester Score von MPBoot/TNT)
+[ ] Pro Suchmodus: Parsimony-Score vs. Zeit und vs. Anzahl bewerteter
+      Moves, fuer mehrere Restarts
+[ ] Anteil der Restarts, die den besten bekannten Score erreichen
+[ ] Robinson-Foulds-Distanz zum wahren Baum und zu den Konkurrenz-Baeumen
+[ ] Drei Modi mit gleichem Move-Budget vergleichen: wer gewinnt bei
+      welcher Groesse, und warum
+[ ] Moves pro Sekunde mit vs. ohne Views, gegen Anzahl Taxa und Patterns
+[ ] Ressourcen: Wall-Clock-Zeit, Peak Memory
+[ ] Vergleich mit MPBoot und TNT: Score, Zeit, Baum-Distanzen
+[ ] Eigenes Tool mit vs. ohne Extension (Teil 8)
+[ ] Diskussion: was machen MPBoot/TNT, was wir nicht machen, und was
+      davon wuerde am meisten helfen
+
+
+SONSTIGES (nicht "hand-in", aber bewertet bzw. Pflicht)
+----------------------------------------------------------------------
+[ ] Peer-Rating bis So 07.02.2027: jede/r bewertet einzeln und
+      vertraulich den Beitrag der anderen, mit kurzer Begruendung
+[ ] Anwesenheit aller bei der Praesentation (Pflicht zum Bestehen)
+[ ] Bewertung (je 25 %): Teamwork | Wie viel funktioniert |
+      Qualitaet der Studie | Praesentation + Report
+[ ] Fuer die Bestnote: alle Teile 1-8 funktionieren und sind getestet,
+      Extension wird in der Studie evaluiert, faire reproduzierbare
+      Studie, klare Praesentation/Report, Team arbeitet als Einheit
+
+HINWEIS 2er-Team: Die Unterlagen gehen von 5 Personen aus. Mit der
+Tutorin klaeren, ob der Umfang (v.a. Extension, alle 3 Suchmodi,
+beide Konkurrenten) angepasst wird, und das im Log festhalten.
